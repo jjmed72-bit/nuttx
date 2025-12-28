@@ -1859,6 +1859,30 @@ This is a configuration with sim usbhost support.
    Run sim usbhost with root mode, run sim usbdev or plug-in cdcacm usb device.
    Then you can use ``/dev/ttyACM`` to transfer data.
 
+   Here we will demonstrate an example of interaction between sim usbhost and
+   sim usbdev. Build two executable files using the configurations ``sim:usbdev``
+   and ``sim:usbhost`` respectively.
+
+   Run two executable files with root mode. Then, run CDCACM in usbdev.
+
+   .. code:: console
+
+      $ conn 1
+
+   Enter commands to read CDCACM on the usbhost:
+
+   .. code:: console
+
+      $ cat /dev/ttyACM0 &
+
+   Enter commands to write CDCACM on the usbdev:
+
+   .. code:: console
+
+      $ echo hello > /dev/ttyACM0
+
+   You can see the data on the usbhost: ``hello``.
+
 login
 -----
 
